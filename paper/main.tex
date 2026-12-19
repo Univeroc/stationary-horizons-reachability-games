@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\spn}{\operatorname{sp}}
+\title{Sharp Horizon and Bias-Span Exponents in\\ Value-One Reachability Games}
+\author{}
+\date{Preprint v1 \enspace $\cdot$ \enspace 19 December 2026}
+\hypersetup{pdftitle={Sharp Horizon and Bias-Span Exponents in Value-One Reachability Games},pdfauthor={}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+How long must a single stationary pair wait before it is an approximate Nash equilibrium at every subsequent horizon? We study finite two-player zero-sum concurrent reachability games in which every live state has value one. If the discounted value deficit has order $\lambda^\alpha$, the optimal worst-case absorption time under failure budget $\varepsilon$ and the infimal bias-span cost of a stationary certificate both have order $\varepsilon^{1-1/\alpha}$. For $\alpha<1$ the least common horizon has order $\varepsilon^{-1/\alpha}$, even with joint selection of the stationary pair and arbitrary history-dependent deviations. For $\alpha=1$ we obtain an $O(\varepsilon^{-1})$ upper bound. If $M>1$ is the product of the smaller action counts at the live states, a heterogeneous Purgatory family attains the largest span and horizon exponents $M-1$ and $M$. All rates concern fixed games.
+\end{abstract}
+
+\section{Question and model}
+How early can one stationary pair satisfy both players' incentive constraints at every subsequent horizon? The pair may be chosen jointly. At a given finite horizon we test regret relative to its own payoff, without prescribing a payoff target. We compare the two deviations at the same initial state. This eliminates the benchmark and bounds the truncated delay against an arbitrary opponent. A restart argument turns this into a lower bound on the common horizon.
+
+\paragraph{Related results.}
+Bolte, Gaubert and Vigeral \cite[Theorem 3 and Corollary 4]{bgv} obtain a power rate for finite-horizon values when the Shapley operator is definable in a polynomially bounded o-minimal structure. In the present finite model with $\alpha<1$, the coordinatewise Puiseux expansions give $\|v'_\lambda\|_\infty=O(\lambda^{\alpha-1})$. Their proof then gives an $O(n^{-\alpha})$ error for the $n$-stage value. The optimizing strategies for this value may change with $n$. We seek a matching necessary and sufficient horizon for a single stationary pair tested against arbitrary deviations.
+
+We use the separate compliance and deviation certificates and the telescoping bound of the companion preprint \cite[Section 4]{cert}. Its non-zero-sum example $G_{2p}$ pays on the absorption date and has span and horizon exponents one and two. It falls outside the present model. Our result links the optimized quantities to the discounted exponent of each game.
+
+Otte \cite[Theorem 4]{otte} obtains a quadratic horizon bound in a fixed quitting game by testing one independent profile in the original game and under an average or geometric evaluation. Atashbar \cite[Theorem C and Remark 3.1]{ata} gives delay and horizon exponents $2^N-1$ and $2^N$ in a three-player binary family for strategies depending on date and state, with stationary upper constructions. We measure delay against the worst opponent. The Purgatory literature studies patience (the reciprocal of the smallest positive action probability) and the chance of winning by a deadline \cite{hkm,him,chi}. Our average payoff charges each live date.
+
+\subsection{Model and criteria}
+\paragraph{Play.}
+The maximizing and minimizing players independently choose simultaneous actions at each live state of a finite stochastic game. States and realized actions are public. The win and loss states are absorbing. The maximizer earns zero on every live date, including the transition date, and one on each date spent in the win state. The minimizer earns the negative. Let $\tau$ be the number of live dates and $W$ the event of reaching win. Infinite play without absorption pays zero. Assume the live set is nonempty and
+$\sup_{\pi}\inf_{\rho}\PP_s^{\pi,\rho}(W)=1$ for every live $s$.
+Unqualified strategies may depend on the entire public history.
+
+Let $X_0$ be the starting state and $X_t$ the state after $t$ transitions. A stationary strategy uses fresh randomization with a fixed distribution at each state. For a stationary maximizer $x$ put
+\[
+ L(x)=\sup_{s,\rho}\PP_s^{x,\rho}(W^c),\qquad
+ B(x)=\sup_{s,\rho}\E_s^{x,\rho}\tau,\qquad
+ A(e)=\inf_{x:L(x)\le e} B(x),
+\]
+where the starting states in these three definitions are live.
+Let $v_\lambda$ be the zero-sum value with weights
+$\lambda(1-\lambda)^{t-1}$, and set
+$d(\lambda)=\max_{s\ {\rm live}}(1-v_\lambda(s))$.
+For a stationary pair $\sigma=(x,y)$, write $P,r_i$ for the induced transition and rewards, and $P_{ia},r_{ia}$ for the corresponding rows after a pure unilateral change. Define $H(e)$ as the infimum over stationary pairs and certificates of
+$\max_i(\spn h_i^-+\spn h_i^+)$, where span is range over all states and
+\[
+\begin{aligned}
+ Pg_i^-&=g_i^-,& r_i+Ph_i^-&=g_i^-+h_i^-,\\
+ P_{ia}g_i^+&\le g_i^+,& r_{ia}+P_{ia}h_i^+&\le g_i^++h_i^+,\\
+ 0&\le g_i^+-g_i^-\le e .
+\end{aligned}
+\]
+All action inequalities are statewise, including at the terminals. Finally $T(e)$ is the least positive integer $t$ for which a single stationary pair has unilateral gain at most $e$ in expected average reward at every horizon $k\ge t$ and every starting state. Deviations may depend on history and horizon. No separate target payoff is imposed.
+
+Write $U_{i,k}(s)$ for compliance and $D_{i,k}(s)$ for the reward from any deviation, both averaged over $k$ dates. Summing the bias relations gives
+\[
+ |U_{i,k}(s)-g_i^-(s)|\le\spn(h_i^-)/k,\qquad
+ D_{i,k}(s)\le g_i^+(s)+\spn(h_i^+)/k .
+\]
+Indeed the lower gain function is a martingale under compliance and the upper gain function is a supermartingale under deviation. The bias terms telescope. In particular a certificate of cost $H_\sigma$ bounds regret by $e+H_\sigma/k$.
+
+\section{An exponent transfer theorem}
+\begin{theorem}\label{main}
+For some rational $0<\alpha\le1$, $d(\lambda)=\Theta(\lambda^\alpha)$.
+With $r=1/\alpha-1$,
+\[
+ A(e)=\Theta(e^{-r}),\qquad H(e)=\Theta(e^{-r}),\qquad
+ T(e)=O(e^{-1-r}).
+\]
+If $r>0$, then $T(e)=\Theta(e^{-1-r})$.
+\end{theorem}
+
+\begin{proof}
+For any small $\delta>0$ and fixed initial state choose a strategy winning with probability at least $1-\delta$ against all responses. The open sets of responses against which it wins by date $k$ with probability $>1-2\delta$ increase to cover the compact product of behavioral simplexes. Thus one finite $k$ suffices. Taking the maximum over initial states gives $d(\lambda)\le 1-(1-2\delta)(1-\lambda)^k$, hence $d(\lambda)\to0$.
+The discounted Shapley operator \cite{shapley} is a contraction and has stationary saddle strategies by finite matrix minimax. Its fixed point is semialgebraic in $\lambda$ by the finite saddle inequalities and real quantifier elimination. The one-variable Puiseux expansion (see also \cite{bk}) gives the asserted rational leading power since $d(\lambda)\ge\lambda$ by the first live date.
+
+\paragraph{Discount and time.}
+For every stationary $x$ with finite $B(x)$,
+\[
+ d(\lambda)\le L(x)+\lambda B(x).
+ \tag{1}
+\]
+Indeed the discounted reward is $\mathbf1_W(1-\lambda)^\tau$.
+For a stationary optimal discounted maximizer $x_\lambda$ we have
+$L(x_\lambda)\le d(\lambda)$ and
+\[
+ B(x_\lambda)\le\frac{(1-\lambda)d(\lambda)}{\lambda(1-d(\lambda))}.
+ \tag{2}
+\]
+Indeed, write $d=d(\lambda)<1$. At each live history, against any response, the saddle inequality and zero live reward give
+\[
+ \E[v_\lambda(X_{t+1})\mid\mathcal F_t]-v_\lambda(X_t)
+ \ge\frac{\lambda}{1-\lambda}v_\lambda(X_t)
+ \ge\frac{\lambda(1-d)}{1-\lambda},
+\]
+where $\mathcal F_t$ is the public history through $X_t$. Summing up to $\tau\wedge k$, the total expected increase is at most $d$. Monotone convergence gives (2).
+Choose constants $0<c\le C$ with $c\lambda^\alpha\le d(\lambda)\le C\lambda^\alpha$ near zero. Taking $\lambda=(e/C)^{1/\alpha}$ in (2) gives $L(x_\lambda)\le e$ and $B(x_\lambda)=O(e^{-r})$. Taking $\lambda=(2e/c)^{1/\alpha}$ in (1) forces $B(x)\ge e/\lambda$ whenever $L(x)\le e$.
+
+\paragraph{Stationary incentives.}
+For any stationary pair meeting the requirement in the definition of $T(e)$, its maximizer satisfies $L(x)\le2e$. Indeed against any stationary $y$ the maximizer can obtain limiting expected averages arbitrarily close to one by the value-one hypothesis and bounded convergence. Thus compliance has limiting average at least $1-e$ in each live state. The minimizing player's deviation inequality now gives the claim by taking limits for each fixed deviation. The same conclusion holds for any pair with a tolerance-$e$ certificate by the telescoping bound.
+
+\paragraph{Bias spans.}
+Write player 2 for the minimizer. At live states $g_2^+\le-1+2e$, since $g_2^-$ is the limiting compliance payoff. Its bias inequality for every reply gives
+\[
+ h_2^+(s)-P_{2a}h_2^+(s)\ge1-2e .
+\]
+Stopping at $\tau\wedge k$ and sending $k$ to infinity yields $H(e)\ge(1-2e)A(2e)$ for $e<1/2$.
+Conversely take $x$ with $L(x)\le e$ and finite $B(x)$, and any stationary $y$. For each player take the compliance gain to be the expected signed terminal reward. On live states take $h_i^-(s)=-\E_s^\sigma[\tau\, r_i(X_\tau)]$ with time indexed from zero, and set it to zero on terminals. Conditioning on the first step gives $h_i^-=-g_i^-+Ph_i^-$ on live states. Each signed reward has a fixed weak sign, so the span is at most $B(x)$. For player 1 use $g_1^+=1$ on live states and $h_1^+=0$. For player 2 take $g_2^+$ to be the optimal terminal payoff against $x$, and $h_2^+(s)=\sup_\rho\E_s^{x,\rho}\tau$. At terminals use the actual rewards and zero biases. For each supremum separately, follow the first action by near-optimal responses chosen for each successor state. This gives the gain inequalities and $h_2^+\ge1+P_{2a}h_2^+$ on live states. Since $g_2^+\ge-1$ there, the bias inequality follows. The gain discrepancies are at most $e$. Hence $H(e)\le2A(e)$.
+
+Set $t=\lfloor 2H(e/2)/e\rfloor+1$. By the definition of the infimum there is a certificate at tolerance $e/2$ with cost below $et/2$. Its regret bound is below $e$ at every horizon $k\ge t$, so $T(e)\le t$.
+
+\paragraph{Why jointly choosing both players cannot remove the delay.}
+Let $r>0$ and $e<1/4$. For a candidate pair working at all horizons from $t$ onwards, $L(x)\le 2e<1/2$. By the open-cover argument applied to this fixed $x$, some finite $m$ gives a probability of winning within $m$ dates of at least $1/2$ from every live state against every response. After any surviving history, $x$ still uses the same statewise distributions and the opponent's continuation is an admissible response. Thus $\PP_s^{x,\rho}(\tau>qm)\le 2^{-q}$ for integers $q\ge0$, so $B(x)\le2m<\infty$.
+
+For any $k\ge t$ let $b_k=\sup_{s,\rho}\E_s^{x,\rho}(\tau\wedge k)$.
+Put $b_{k,s}=\sup_\rho\E_s^{x,\rho}(\tau\wedge k)$. For each fixed live $s$ and $0<a<1$ we have
+\[
+ 1-a-A(a)/k-e\le U_{1,k}(s)\le1-b_{k,s}/k+e .
+\]
+For the left inequality, the maximizer can switch to strategies with failure probability at most $a$ and worst expected delay approaching $A(a)$. For the right inequality, each live date costs one unit of possible reward, and the minimizer can approach the supremum defining $b_{k,s}$. Eliminating the same compliance payoff before taking the supremum over states gives
+\[
+ \frac{b_k}{k}\le 2e+a+\frac{A(a)}{k}.
+ \tag{3}
+\]
+Since $\PP_s^{x,\rho}(\tau>k)\le b_k/k$, stationarity and the all-state bound give $B(x)\le b_k+(b_k/k)B(x)$. If $b_k/k\le1/2$, then $B(x)\le2b_k$.
+
+For $c e^{-r}\le A(e)\le C e^{-r}$ near zero choose $K>2(8C/c)^{1/r}$. Take $e$ small enough that $Ke<1$ and both $2e$ and $Ke$ lie in the range of these estimates. Then $A(Ke)\le A(2e)/8$ for all sufficiently small $e$. Set
+\[
+ k=\left\lfloor\frac{A(2e)}{8(K+2)e}\right\rfloor .
+\]
+If $t\le k$, (3) with $a=Ke$ yields $b_k\le A(2e)/4$ and $b_k/k\le4(K+2)e\le1/2$ for small $e$, since the floor retains at least half its argument. Hence $B(x)\le 2b_k\le A(2e)/2$, contradicting $B(x)\ge A(2e)\ge1$. Therefore $t>k$, as required.
+\end{proof}
+
+The qualification $r>0$ matters. With one live state, one action each and certain victory on the first transition, $d(\lambda)=\lambda$ and $T(e)=1$.
+
+\section{Sharp exponents as a function of game size}
+
+Let $m_j$ be the smaller action count at live state $j$, and put
+$M=\prod_{j=1}^N m_j$. Give each terminal just one action.
+By Attia and Oliu-Barton \cite[Proposition 4.2.1(iii), preprint version]{ao}, the discounted convergence error is $O(\lambda^{1/a})$
+with the relevant rank $a$ at most $M$. Equivalently one may use
+their polynomial degree bound with the one-variable Puiseux theorem.
+Our discount convention puts weight $\lambda$ on the first stage.
+The limit is one at each live state by the compactness argument above.
+Thus $\alpha\ge1/M$, and Theorem~\ref{main} gives
+\[
+ H(e)=O(e^{-(M-1)}),\qquad T(e)=O(e^{-M}).
+\]
+These bounds on exponents do not give common constants over transition
+tables. The following family attains both simultaneously whenever $M>1$.
+In particular the bounds are sharp even with deterministic transitions.
+
+Consider the classical Purgatory dynamics of Hansen, Kouck\'y and Miltersen and their multi-action extensions \cite{hkm,him}. There are $N$ live levels. At level $j$ both players name an integer from $1$ to $m_j$, with $M>1$. If the maximizer's number exceeds the minimizer's, play loses. A smaller number resets to level one. Equality advances one level, with level $N+1$ a win.
+
+\begin{corollary}
+For fixed action counts with $M>1$, the game has $H(e)=\Theta(e^{-(M-1)})$, $T(e)=\Theta(e^{-M})$ and $d(\lambda)=\Theta(\lambda^{1/M})$.
+\end{corollary}
+\begin{proof}
+We first calculate the worst expected duration for any stationary maximizer with probabilities $p_{ji}$ and $q_j=p_{j,m_j}>0$. Put $P=\prod_j q_j$. Then
+\[
+ B(x)=\sum_{j=1}^N\frac{1}{q_j\cdots q_N},\qquad
+ 1/P\le B(x)\le N/P. \tag{4}
+\]
+Indeed, define $D_1=0$, $D_{j+1}=(1+D_j)/q_j$, and $w_j=D_{N+1}-D_j$, with both terminal potentials zero. The $w_j$ decrease to zero. Against the largest opposing action,
+\[
+ 1+(1-q_j)w_1+q_jw_{j+1}=w_j.
+\]
+A smaller opposing action cannot increase the next potential for any realized maximizer action. A reset may become an advance or a loss, and an advance may become a loss. Thus summing to $\tau\wedge k$ gives $\E_j(\tau\wedge k)\le w_j$ against every response. For the largest-action response equality holds before dropping the expected final potential, which tends to zero since absorption has finite mean. Taking the maximum gives $B(x)=w_1=D_{N+1}$, proving (4).
+
+Take any stationary $x$ with $L(x)\le e<1/2$. Write $v_j$ for its worst win probability at level $j$, $v_{N+1}=1$, and $p_{ji}$ for the probability of naming $i$. Against an opponent always naming the largest number, a win from level one requires naming $m_j$ at every level $j$. Hence all $p_{j,m_j}>0$. Playing $m_j$ once and then using arbitrarily close approximations to the continuation infima gives $v_j\le v_1+p_{j,m_j}(v_{j+1}-v_1)$. Starting at $j=1$, forward induction yields $v_1\le v_j\le v_{j+1}$.
+Set $u_j=v_j-v_1$. For every opposing number $i$,
+\[
+ u_j+v_1\sum_{k>i}p_{jk}\le p_{ji}u_{j+1}.
+\]
+Consequently $p_{j,m_j}\le (u_{j+1}/v_1)^{m_j-1}$ and $u_j\le p_{j,m_j}u_{j+1}$. Write $M_j=\prod_{\ell=j}^Nm_\ell$ and $M_{N+1}=1$. Starting from $u_{N+1}\le e$, backward induction gives $u_j=O(e^{M_j})$ and $p_{j,m_j}=O(e^{M_j-M_{j+1}})$, with probability one in a single-action row. Thus $P=\prod_j p_{j,m_j}=O(e^{M-1})$. By (4), $B(x)\ge1/P=\Omega(e^{-(M-1)})$.
+
+For the reverse bound set $b=1-e$, $d_{N+1}=e$. Work backwards. At level $j$ take $p_{ji}$ proportional to $t_j^{i-1}$ where $t_j=d_{j+1}/(b+d_{j+1})$, and set $d_j=p_{j,m_j}d_{j+1}$. Against every pure number the expected next potential, using $b$ on reset, $b+d_{j+1}$ on advance and zero on loss, equals $b+d_j$ by adjacent cancellation. Indeed moving from opposing number $i$ to $i+1$ changes this expectation by $(b+d_{j+1})p_{j,i+1}-d_{j+1}p_{ji}=0$. The actual reset potential $b+d_1$ is larger. Since every $q_j>0$, (4) ensures finite expected absorption time against every response. Optional stopping of the bounded submartingale gives win probability at least $b$ from every live level. Here $d_j=\Theta(d_{j+1}^{m_j})$ and $P=\Theta(e^{M-1})$, so (4) gives $B(x)=O(e^{-(M-1)})$. This proves the value-one assumption and the asserted order of $A(e)$.
+
+The discounted rate follows directly. In (1) use the construction with $e=\lambda^{1/M}$ to get $d=O(\lambda^{1/M})$. Conversely (2) gives $c d^{-(M-1)}\le A(d)\le d/[\lambda(1-d)]$ for a constant $c>0$. Hence $d^M\ge c\lambda(1-d)$. Theorem~\ref{main} now yields both remaining claims.
+\end{proof}
+
+\paragraph{Relation to earlier examples.}
+For a single live state and $p>1$ actions on each side, Kohlberg's absorbing example already realizes the exponent $1/p$ (see \cite[Example 5.1.1]{ao}). Reversing both action orders gives the one-level reset rule. Delaying the reward on a successful transition by one date multiplies the discounted payoff by $1-\lambda$, preserving this exponent.
+
+Asadi, Chatterjee, Ibsen-Jensen and Totzke \cite[Appendix A]{asadi} use binary Purgatory to bound the discount precision required at a fixed approximation error as the number of states grows. Here we fix the game and let $\lambda$ tend to zero. The product exponent is attained even when several levels have different nontrivial action counts. The limiting live value is rational. Our horizon lower bound concerns stationary pairs at every initial state and does not cover general history-dependent pairs.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{asadi} A. Asadi, K. Chatterjee, R. Ibsen-Jensen and P. Totzke (2026).
+\href{https://arxiv.org/abs/2612.28612}{Approximating the values of concurrent stochastic games in polynomial time}. arXiv:2612.28612.
+\bibitem{ata} T. Atashbar (2026).
+\href{https://hexagonmath.org/pdf/2612.02180v1}{How long does approximate equilibrium take? Polynomial horizons and sharp memory separations in recursive stochastic games}. Preprint v1.2.
+\bibitem{ao} L. Attia and M. Oliu-Barton (2021).
+\href{https://doi.org/10.1287/moor.2020.1104}{Shapley--Snow kernels, multiparameter eigenvalue problems, and stochastic games}. \emph{Mathematics of Operations Research} 46, 1181--1202. Numbering follows \href{https://arxiv.org/abs/1810.08798v2}{arXiv:1810.08798v2}.
+\bibitem{bk} T. Bewley and E. Kohlberg (1976).
+\href{https://doi.org/10.1287/moor.1.3.197}{The asymptotic theory of stochastic games}. \emph{Mathematics of Operations Research} 1, 197--208.
+\bibitem{bgv} J. Bolte, S. Gaubert and G. Vigeral.
+\href{https://arxiv.org/abs/1301.1967v2}{Definable zero-sum stochastic games}. arXiv:1301.1967v2 (2013).
+\bibitem{chi} K. Chatterjee, K. A. Hansen and R. Ibsen-Jensen (2015).
+\href{https://arxiv.org/abs/1506.02434}{Strategy complexity of concurrent stochastic games with safety and reachability objectives}. arXiv:1506.02434.
+\bibitem{cert} \href{https://github.com/Univeroc/multistate-exit-games-certificates/blob/0d6b3666bf42f1c9e1400be044c83cacc754a145/paper/main.pdf}{Exact certificate expressiveness and quantitative complexity in multistate exit games} (2026). Companion preprint, repository revision \texttt{0d6b366}.
+\bibitem{him} K. A. Hansen, R. Ibsen-Jensen and P. B. Miltersen (2014).
+\href{https://doi.org/10.1007/s00224-013-9524-6}{The complexity of solving reachability games using value and strategy iteration}. \emph{Theory of Computing Systems} 55, 380--403.
+\bibitem{hkm} K. A. Hansen, M. Kouck\'y and P. B. Miltersen (2009).
+\href{https://doi.org/10.1109/LICS.2009.44}{Winning concurrent reachability games requires doubly-exponential patience}. \emph{Proceedings of LICS}, 332--341.
+\bibitem{otte} W. M. Otte (2026).
+\href{https://hexagonmath.org/pdf/2612.02039v1}{Periodic approximate equilibria in $n$-player quitting games}. Hexagon Math preprint 2612.02039v1.
+\bibitem{shapley} L. S. Shapley (1953).
+\href{https://doi.org/10.1073/pnas.39.10.1095}{Stochastic games}. \emph{Proceedings of the National Academy of Sciences} 39, 1095--1100.
+\end{thebibliography}
+\end{document}
