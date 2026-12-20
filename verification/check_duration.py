@@ -1,4 +1,4 @@
-"""Exact finite checks of (4) and the (2,1,3) example. Python standard library."""
+"""Exact finite checks of the Purgatory duration formula and the (2,1,3) example. Python standard library."""
 from fractions import Fraction as F
 from itertools import product
 from math import prod

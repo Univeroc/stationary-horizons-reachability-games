@@ -1,40 +1,23 @@
-# Sharp Horizon and Bias-Span Exponents in Value-One Reachability Games
+# Sharp Equilibrium-Horizon and Bias-Span Exponents in Concurrent Reachability Games
 
-**Preprint v1 · 19 December 2026** · [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex)
+**Fengpengyu Chen · Revised preprint v2.0 · 20 December 2026**
 
-How soon can a single stationary strategy pair satisfy both players’ incentive constraints at every later horizon, from every initial state? The pair may be chosen jointly. Deviations can use the entire history and the horizon.
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Checks](verification/README.md) · [Zenodo version history](https://doi.org/10.5281/zenodo.25418650)
+
+How soon can one pair of strategies meet both players' incentive constraints at every later horizon, from every initial state? A deviation can depend on the horizon and on the full history. The pair has no prescribed target payoff.
 
 ## Results
 
-The model is a finite two-player zero-sum concurrent reachability game. Every live state has value one. The transition date pays zero and winning pays one on each subsequent date.
+Consider a fixed finite two-player zero-sum concurrent reachability game with a positive live value. Write $d(\lambda)=\Theta(\lambda^\alpha)$ for the maximum discounted value deficit. For $0<\alpha<1$ the results are as follows.
 
-For a fixed game, let $d(\lambda)=\Theta(\lambda^\alpha)$ be the largest discounted value deficit over live states. Theorem 1 relates its exponent to three quantities.
+* Every history-dependent pair needs a common horizon of at least order $\varepsilon^{-1/\alpha}$. A stationary pair suffices within a logarithmic factor. Stationary, finite-memory, date-and-state and unrestricted pairs therefore have the same logarithmic exponent.
+* If every live state has value one, the stationary bound matches the lower bound in order. Optimal bias-span cost has order $\varepsilon^{1-1/\alpha}$. A heterogeneous Purgatory family attains sharp action-count exponents.
+* In a family with $N$ live states of value one half, optimal bias-span cost and the stationary horizon both have order $\varepsilon^{-N}$. Converting the span bound to a horizon by the telescoping estimate costs one extra power of $1/\varepsilon$.
 
-| Quantity | Order as $e$ tends to zero |
-| --- | --- |
-| Optimal worst-case absorption time under failure budget $e$ | $\Theta(e^{1-1/\alpha})$ |
-| Infimal bias-span cost at tolerance $e$ | $\Theta(e^{1-1/\alpha})$ |
-| Least common stationary equilibrium horizon for $0<\alpha<1$ | $\Theta(e^{-1/\alpha})$ |
+The paper treats the endpoint $\alpha=1$ separately. No general matching lower bound is asserted at that endpoint.
 
-At $\alpha=1$ the horizon bound is $O(1/e)$ and the horizon may be constant. The lower bound concerns stationary pairs. Corollary 2 gives sharp action-count exponents using a heterogeneous Purgatory family. Equation (4) computes the worst expected duration for a specified stationary maximizer with positive mass on the largest action at every level.
+## Reproduction and versions
 
-Section 4 of the [companion preprint](https://github.com/Univeroc/multistate-exit-games-certificates/blob/0d6b3666bf42f1c9e1400be044c83cacc754a145/paper/main.pdf) supplies the certificate framework. Its non-zero-sum example is outside the model of this paper.
+Run `tectonic main.tex` inside `paper/`. The bibliography is embedded. See [instructions](verification/README.md) and [reference output](verification/results.txt) for five checks. The finite tests and numerical diagnostics supplement the proofs.
 
-## Reproduction
-
-The bibliography is embedded in the source. To build the PDF, run `tectonic main.tex` inside `paper/`. From the repository root, run the checks with Python 3.11 and assertions enabled. Only the last script needs SymPy.
-
-```sh
-python verification/check_duration.py
-python verification/check_certificate.py
-python -m pip install sympy==1.14.0
-python verification/check_reachability.py
-```
-
-| Check | Expected coverage |
-| --- | --- |
-| Duration | 3,615 stationary policies and all opposing action rows. For the example with action counts (2,1,3), the delays are 390, 362 and 361. |
-| Certificate | 21 parameter sets, 108 action rows, 1,632 state-horizon comparisons |
-| Reachability | 26 game-tolerance combinations, 256 pure stationary responses, 512 discount checks |
-
-These finite exact-arithmetic checks supplement the analytic arguments. They do not establish the asymptotic results by enumeration. This version has not undergone peer review.
+Version 2 extends the [original value-one preprint](https://doi.org/10.5281/zenodo.25418651) ([source at v1.0](https://github.com/Univeroc/stationary-horizons-reachability-games/tree/v1.0)). The [companion paper](https://doi.org/10.5281/zenodo.25418640) develops the certificate framework. This manuscript is a preprint.
