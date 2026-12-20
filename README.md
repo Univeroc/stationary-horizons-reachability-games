@@ -2,7 +2,7 @@
 
 **Fengpengyu Chen · Revised preprint v2.0 · 20 December 2026**
 
-[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Checks](verification/README.md) · [Zenodo version history](https://doi.org/10.5281/zenodo.25418650)
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Checks](verification/README.md) · [Zenodo v2.0](https://doi.org/10.5281/zenodo.25441822) · [Zenodo version history](https://doi.org/10.5281/zenodo.25418650)
 
 How soon can one pair of strategies meet both players' incentive constraints at every later horizon, from every initial state? A deviation can depend on the horizon and on the full history. The pair has no prescribed target payoff.
 
